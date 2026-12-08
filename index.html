@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Sick &amp; PTO Balance Lookup</title>
+<title>EO13706 Sick and PTO Lookup</title>
 <style>
   :root { --ink:#1d1a1f; --brand:#3D2B3F; --accent:#FFD23F; --muted:#6b6470; --bg:#f6f4f1; --line:#1d1a1f; }
   * { box-sizing:border-box; }
@@ -27,14 +27,15 @@
   .note { font-size:13px; color:var(--muted); padding:0 16px 14px; line-height:1.4; }
   .msg { margin-top:20px; padding:14px 16px; border-radius:8px; border:2px solid var(--line); background:#fff; font-weight:600; }
   .msg.err { background:#ffe8e3; }
+  footer a { color:var(--brand); font-weight:700; }
   footer { margin-top:28px; font-size:13px; color:var(--muted); }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Sick &amp; PTO Balance Lookup</h1>
-  <p class="sub">EO13706 sick time and PTO for VA contract hours</p>
+  <h1>EO13706 Sick and PTO Lookup</h1>
+  <p class="sub">Sick time earned on VA contract hours</p>
 
   <form id="f" autocomplete="off">
     <label for="pid">Position ID</label>
@@ -47,12 +48,13 @@
 
   <div id="card" class="card" hidden>
     <div class="row"><span>Sick balance</span><strong id="sick"></strong></div>
-    <div class="row"><span>PTO balance</span><strong id="pto"></strong></div>
-    <div class="row"><span>PTO available to use on</span><strong id="avail"></strong></div>
-    <p class="note">PTO is banked through the year and can be used starting on the date above.<br><span id="upd"></span></p>
+    <!-- PTO hidden for now: remove data-pto hidden to show again -->
+    <div class="row" data-pto hidden><span>PTO balance</span><strong id="pto"></strong></div>
+    <div class="row" data-pto hidden><span>PTO available to use on</span><strong id="avail"></strong></div>
+    <p class="note"><span data-pto hidden>PTO is banked through the year and can be used starting on the date above.<br></span><span id="upd"></span></p>
   </div>
 
-  <footer>Questions about your balance? Contact Payroll.</footer>
+  <footer>Questions about your balance? Contact <a href="mailto:payroll@cmtsus.com">payroll@cmtsus.com</a></footer>
 </main>
 <script>
   const API = "https://mshukxfjygrwmrufhkyc.supabase.co/functions/v1/va-balance-lookup";
@@ -83,7 +85,7 @@
       else {
         $("sick").textContent = hrs(b.sick_balance);
         $("pto").textContent = hrs(b.pto_balance);
-        $("avail").textContent = b.pto_balance == null ? "Contact Payroll" : day(b.pto_available_on);
+        $("avail").textContent = b.pto_balance == null ? "Contact payroll@cmtsus.com" : day(b.pto_available_on);
         $("upd").textContent = b.updated ? "Balances updated " + day(b.updated) + "." : "";
         $("card").hidden = false;
       }
